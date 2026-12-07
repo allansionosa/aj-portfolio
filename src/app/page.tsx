@@ -1,10 +1,11 @@
 import BlurFade from '@/components/magicui/blur-fade';
-import BlurFadeText from '@/components/magicui/blur-fade-text';
 import { ProjectCard } from '@/components/project-card';
 import { ResumeCard } from '@/components/resume-card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { DATA } from '@/data/resume';
+import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import Markdown from 'react-markdown';
 
@@ -13,28 +14,62 @@ const BLUR_FADE_DELAY = 0.04;
 export default function Page() {
   return (
     <main className="flex flex-col min-h-[100dvh] space-y-10">
-      <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 flex justify-between">
-            <div className="flex-col flex flex-1 space-y-1.5">
-              <BlurFadeText
-                delay={BLUR_FADE_DELAY}
-                className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-                yOffset={8}
-                text={`Hi, I'm ${DATA.name.split(' ')[0]} 👋`}
-              />
-              <BlurFadeText
-                className="max-w-[600px] md:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.description}
-              />
+      <section id="hero" aria-labelledby="hero-heading">
+        <div className="mx-auto w-full max-w-2xl space-y-6">
+          <div className="flex items-start justify-between gap-4 sm:gap-6">
+            <div className="min-w-0 flex-1 space-y-3">
+              <h1
+                id="hero-heading"
+                className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-5xl"
+              >
+                {DATA.name}
+              </h1>
+              <p className="text-xl font-medium leading-snug sm:text-2xl">
+                {DATA.role}
+              </p>
             </div>
-            <BlurFade delay={BLUR_FADE_DELAY}>
-              <Avatar className="size-28 border">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
-            </BlurFade>
+            <Image
+              src={DATA.avatarUrl}
+              alt={DATA.name}
+              width={96}
+              height={96}
+              priority
+              className="size-16 shrink-0 rounded-full object-cover sm:size-24"
+            />
+          </div>
+          <p className="max-w-[58ch] text-base leading-relaxed sm:text-lg">
+            {DATA.description}
+          </p>
+          <p className="text-sm text-muted-foreground">{DATA.heroLocation}</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button asChild className="min-h-11 gap-2 rounded-full px-5">
+              <a href="#projects">
+                View selected work
+                <ArrowDown aria-hidden="true" className="size-4" />
+              </a>
+            </Button>
+            <Button
+              asChild
+              variant="secondary"
+              className="min-h-11 gap-2 rounded-full px-5"
+            >
+              <a
+                href="/Allan-Sionosa-Resume.pdf"
+                download="Allan-Sionosa-Resume.pdf"
+              >
+                <Download aria-hidden="true" className="size-4" />
+                Download résumé
+              </a>
+            </Button>
+          </div>
+          <div>
+            <a
+              href={`mailto:${DATA.contact.email}`}
+              className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-sm text-sm underline decoration-muted-foreground underline-offset-4 transition-colors hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <span className="break-all">{DATA.contact.email}</span>
+              <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+            </a>
           </div>
         </div>
       </section>

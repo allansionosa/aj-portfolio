@@ -1,0 +1,23 @@
+# Local review files and screenshot-generation tooling
+/.taste-skill/
+/artifacts/
+
+# Local caches, test output, and editor files
+/.cache/
+/.tmp/
+/coverage/
+/playwright-report/
+/test-results/
+/.idea/
+.eslintcache
+*.log
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Configure deployment environment variables in Vercel
+.env*
+*.pem

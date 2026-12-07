@@ -1,14 +1,17 @@
 import { Icons } from '@/components/icons';
-import { CodeIcon, HomeIcon, NotebookIcon } from 'lucide-react';
+import { ECHARTING_CASE_STUDY, WEBHIMS_CASE_STUDY } from '@/data/case-studies';
+import { BookOpen, CodeIcon, HomeIcon, NotebookIcon } from 'lucide-react';
 
 export const DATA = {
-  name: 'Allan',
+  name: 'Allan Jhon P. Sionosa',
+  role: 'Full-Stack Web Developer',
+  heroLocation: 'Quezon City, Philippines',
   initials: 'AJ',
   url: 'https://www.facebook.com/allanjohn123/',
   location: 'Quezon City, CP Garcia, U.P Campus',
   locationLink: 'https://maps.app.goo.gl/ZMBNyYt1VLErZdoz7',
   description:
-    'A dedicated Full-Stack Web Developer with a passion for learning new things.',
+    'I build healthcare websites and applications with React, Next.js, TypeScript, and .NET, from appointment booking to clinical documentation.',
   summary:
     'I have a robust understanding of both full-stack and back-end technologies, making me skilled in full-stack development. My curiosity and eagerness to learn have driven me to continually expand my expertise, particularly in web development. This has allowed me to stay current with industry trends and best practices, enhancing my ability to create innovative and effective solutions.',
   avatarUrl: '/me.jpg',
@@ -67,7 +70,7 @@ export const DATA = {
       company: 'Comlogik Business Systems',
       badges: [],
       location: 'On-site',
-      title: 'Front-end Web Developer',
+      title: 'Full-Stack Web Developer',
       href: 'https://comlogikph.com/',
       logoUrl: '/comlogik.png',
       start: 'Oct 2023',
@@ -79,7 +82,7 @@ export const DATA = {
       company: 'JRA Technologies inc.',
       badges: [],
       location: 'On-site',
-      title: 'Software Engineer',
+      title: 'Erlang Bootcamp',
       href: '#',
       logoUrl: '/jra.jpg',
       start: 'May 2023',
@@ -113,11 +116,10 @@ export const DATA = {
   projects: [
     {
       title: 'E-Charting',
-      href: 'https://echartingdemo.comlogikph.com',
+      href: '/projects/e-charting',
       // dates: 'Jan 2024 - Feb 2024',
       active: true,
-      description:
-        'This is e-Charting System, replacing traditional paper records with secure, real-time digital documentation. It enhances accuracy, accessibility, and workflow efficiency through automated data entry and visual analytics.',
+      description: ECHARTING_CASE_STUDY.summary,
       technologies: [
         'React.js',
         'Typescript',
@@ -128,12 +130,17 @@ export const DATA = {
       ],
       links: [
         {
+          type: 'Read case study',
+          href: '/projects/e-charting',
+          icon: <BookOpen aria-hidden="true" className="size-3" />,
+        },
+        {
           type: 'Web Application',
-          href: 'https://echartingdemo.comlogikph.com',
+          href: 'https://webhims-echart.comlogikph.com/',
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: '/echarting.png',
+      image: '/case-studies/echarting-examination.jpg',
       // video: '#',
     },
     {
@@ -163,7 +170,7 @@ export const DATA = {
     },
     {
       title: 'HMICare Hospital Website',
-      href: 'https://hmicare.comlogikph.com/',
+      href: 'https://www.hmicare.com.ph/',
       // dates: 'Jan 2024 - Feb 2024',
       active: true,
       description:
@@ -213,11 +220,10 @@ export const DATA = {
     },
     {
       title: 'WEBHIMS',
-      href: 'https://webhims.comlogikph.com/',
+      href: '/projects/webhims',
       // dates: 'Jan 2024 - Feb 2024',
       active: true,
-      description:
-        'This is a Hospital Information Management System (HIMS/HIS) is a comprehensive, integrated, digital platform that streamlines administrative, financial, and clinical operations in healthcare organizations. It enables efficient, centralized management of patient records, scheduling, billing, and resource allocation. Key components include patient registration, pharmacy, lab, and radiology management. ',
+      description: WEBHIMS_CASE_STUDY.summary,
       technologies: [
         'React.js',
         'Typescript',
@@ -228,12 +234,17 @@ export const DATA = {
       ],
       links: [
         {
+          type: 'Read case study',
+          href: '/projects/webhims',
+          icon: <BookOpen aria-hidden="true" className="size-3" />,
+        },
+        {
           type: 'Web Application',
           href: 'https://webhims.comlogikph.com/',
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: '/webhims.png',
+      image: '/case-studies/webhims-report-options.jpg',
       // video: '#',
     },
     // {
