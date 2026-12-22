@@ -7,13 +7,13 @@ export const DATA = {
   role: 'Full-Stack Web Developer',
   heroLocation: 'Quezon City, Philippines',
   initials: 'AJ',
-  url: 'https://www.facebook.com/allanjohn123/',
+  url: 'https://aj-portfolio-one.vercel.app',
   location: 'Quezon City, CP Garcia, U.P Campus',
   locationLink: 'https://maps.app.goo.gl/ZMBNyYt1VLErZdoz7',
   description:
     'I build healthcare websites and applications with React, Next.js, TypeScript, and .NET, from appointment booking to clinical documentation.',
   summary:
-    'I have a robust understanding of both full-stack and back-end technologies, making me skilled in full-stack development. My curiosity and eagerness to learn have driven me to continually expand my expertise, particularly in web development. This has allowed me to stay current with industry trends and best practices, enhancing my ability to create innovative and effective solutions.',
+    'At Comlogik Business Systems, I work on healthcare websites and hospital applications as a Full-Stack Web Developer. My work spans React and Next.js interfaces, TypeScript, C#/.NET APIs, and SQL Server. In team projects such as E-Charting and WEBHIMS, I’ve built and improved prescription entry, authenticated examination-result viewing, doctor scheduling, billing deductions, and PDF report options.',
   avatarUrl: '/me.jpg',
   skills: [
     'React',
@@ -48,12 +48,6 @@ export const DATA = {
         url: 'https://www.linkedin.com/in/allan-jhon-sionosa-554294242/',
         icon: Icons.linkedin,
 
-        navbar: true,
-      },
-      Facebook: {
-        name: 'Facebook',
-        url: 'https://www.facebook.com/allanjohn123/',
-        icon: Icons.facebook,
         navbar: true,
       },
       email: {
@@ -150,11 +144,12 @@ export const DATA = {
     {
       title: 'Next Health Diagnostics',
       featured: false,
+      linkType: 'website',
       href: 'https://nexthealth.ph',
       // dates: 'Jan 2024 - Feb 2024',
       active: true,
       description:
-        'Appointment booking and online examination results for a diagnostics provider.',
+        'Diagnostics provider website.',
       technologies: [
         'Next.js',
         'Typescript',
@@ -174,13 +169,14 @@ export const DATA = {
       // video: '#',
     },
     {
-      title: 'HMICare Hospital Website',
+      title: 'HMICare',
       featured: false,
+      linkType: 'website',
       href: 'https://www.hmicare.com.ph/',
       // dates: 'Jan 2024 - Feb 2024',
       active: true,
       description:
-        'Patient-facing hospital website with appointment booking and online results access.',
+        'Hospital website.',
       technologies: [
         'Next.js',
         'Typescript',
@@ -200,13 +196,14 @@ export const DATA = {
       // video: '#',
     },
     {
-      title: 'MLMC Hospital Website',
+      title: 'MLMC',
       featured: false,
+      linkType: 'preview',
       href: 'https://new.mlmc.com.ph/',
       // dates: 'Jan 2024 - Feb 2024',
       active: false,
       description:
-        'My first Comlogik hospital website, with appointment booking and online results access.',
+        'My first Comlogik hospital website. Screenshot preview.',
       technologies: [
         'Next.js',
         'Typescript',

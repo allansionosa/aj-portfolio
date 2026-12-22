@@ -70,27 +70,35 @@ export function SelectedWork({
 
 export function AdditionalWork() {
   return (
-    <section id="additional-work" aria-labelledby="additional-work-heading" className="scroll-mt-8 space-y-6">
+    <section id="additional-work" aria-labelledby="additional-work-heading" className="scroll-mt-8 space-y-6 pb-8">
       <header className="space-y-3">
         <h2 id="additional-work-heading" className="text-2xl font-bold tracking-tight">Additional Work</h2>
-        <p className="text-base leading-relaxed">Hospital and diagnostics websites I&apos;ve worked on at Comlogik.</p>
+        <p className="max-w-[60ch] text-base leading-relaxed">
+          Hospital and diagnostics websites I worked on at Comlogik, with
+          appointment booking and online results access.
+        </p>
       </header>
-      <ul className="space-y-8">
+      <ul className="space-y-4">
         {ADDITIONAL_PROJECTS.map(project => (
           <li key={project.title}>
-            <article className="grid gap-4 sm:grid-cols-[144px_1fr]">
-              <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.title}`} className="relative block aspect-[16/10] bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-                <Image src={project.image} alt={`${project.title} website preview`} fill sizes="(max-width: 639px) calc(100vw - 48px), 144px" className="object-cover object-top" />
-              </a>
-              <div className="space-y-2">
-                <h3 className="text-xl font-semibold leading-snug">
-                  <a href={project.href} target="_blank" rel="noopener noreferrer" className={linkClassName}>
-                    {project.title} <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
-                  </a>
+            <a
+              href={project.linkType === 'preview' ? project.image : project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.linkType === 'preview' ? 'View screenshot preview of' : 'Visit website for'} ${project.title} (opens in a new tab)`}
+              className="group grid min-h-20 grid-cols-[72px_minmax(0,1fr)_16px] items-center gap-3 rounded-sm py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:grid-cols-[112px_minmax(0,1fr)_16px] sm:gap-4"
+            >
+              <span className="relative block aspect-[16/10] bg-muted">
+                <Image src={project.image} alt="" fill sizes="(max-width: 639px) 72px, 112px" className="object-cover object-top" />
+              </span>
+              <div className="min-w-0 space-y-1">
+                <h3 className="text-lg font-semibold leading-snug underline-offset-4 group-hover:underline group-focus-visible:underline sm:text-xl">
+                  {project.title}
                 </h3>
-                <p className="text-base leading-relaxed">{project.description}</p>
+                <p className="text-sm leading-relaxed text-muted-foreground">{project.description}</p>
               </div>
-            </article>
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+            </a>
           </li>
         ))}
       </ul>

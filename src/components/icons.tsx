@@ -14,15 +14,6 @@ export const Icons = {
       />
     </svg>
   ),
-  facebook: (props: IconProps) => (
-    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <title>Facebook</title>
-      <path
-        fill="currentColor"
-        d="M22.675 0H1.325C.594 0 0 .593 0 1.326v21.348C0 23.407.594 24 1.325 24h11.495V14.708h-3.12v-3.622h3.12V8.413c0-3.093 1.893-4.773 4.658-4.773 1.325 0 2.463.099 2.797.143v3.24l-1.92.001c-1.504 0-1.795.714-1.795 1.762v2.31h3.587l-.467 3.622h-3.12V24h6.116C23.407 24 24 23.407 24 22.674V1.326C24 .593 23.407 0 22.675 0z"
-      />
-    </svg>
-  ),
   nextjs: (props: IconProps) => (
     <svg
       role="img"
