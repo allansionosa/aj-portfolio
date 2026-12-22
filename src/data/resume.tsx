@@ -75,32 +75,39 @@ export const DATA = {
       logoUrl: '/comlogik.png',
       start: 'Oct 2023',
       end: 'Present',
-      description:
-        'Create websites for our clients mainly hospitals from start to finish, including designing in Figma, prototyping, frontend and backend development, and ensuring SEO optimization and quality assurance.',
+      highlights: [
+        'Built prescription entry, retrieval, and finalization in E-Charting across React forms, ASP.NET Core endpoints, and SQL Server operations.',
+        'Updated examination PDF viewing with authenticated API requests, patient-specific state, and a retry action for failed loads.',
+        'Improved WEBHIMS doctor scheduling with form validation, duplicate-submit guards, and backend checks for overlapping schedules.',
+      ],
+      links: [
+        { label: 'E-Charting case study', href: '/projects/e-charting' },
+        { label: 'WEBHIMS case study', href: '/projects/webhims' },
+      ],
     },
     {
-      company: 'JRA Technologies inc.',
+      company: 'Pandora Technology Solutions Inc.',
       badges: [],
       location: 'On-site',
+      title: 'Web Developer',
+      logoUrl: '',
+      start: 'Aug 2022',
+      end: 'Feb 2023',
+      highlights: [
+        'Developed responsive websites with user-friendly interfaces and search engine optimization.',
+      ],
+      links: [],
+    },
+  ],
+  training: [
+    {
+      organization: 'JRA Technologies Inc.',
       title: 'Erlang Bootcamp',
-      href: '#',
       logoUrl: '/jra.jpg',
       start: 'May 2023',
       end: 'Aug 2023',
       description:
-        'Attended a bootcamp where I learned best practices and coding standards using the functional programming language Erlang.',
-    },
-    {
-      company: 'Pandora technology solutions inc.',
-      badges: [],
-      location: 'On-site',
-      title: 'Web Developer',
-      href: '#',
-      logoUrl: '#',
-      start: 'Aug 2022',
-      end: 'Feb 2023',
-      description:
-        'Developed websites ensuring they meet standards with correct SEO, user-friendly interfaces, and responsiveness.',
+        'Studied functional programming with Erlang, including coding standards and best practices.',
     },
   ],
   education: [
@@ -116,18 +123,13 @@ export const DATA = {
   projects: [
     {
       title: 'E-Charting',
+      featured: true,
+      applicationUrl: ECHARTING_CASE_STUDY.applicationUrl,
       href: '/projects/e-charting',
       // dates: 'Jan 2024 - Feb 2024',
       active: true,
       description: ECHARTING_CASE_STUDY.summary,
-      technologies: [
-        'React.js',
-        'Typescript',
-        'TailwindCSS',
-        'Shadcn/ui',
-        '.NET',
-        'MSSQL',
-      ],
+      technologies: ECHARTING_CASE_STUDY.technologies,
       links: [
         {
           type: 'Read case study',
@@ -141,15 +143,18 @@ export const DATA = {
         },
       ],
       image: '/case-studies/echarting-examination.jpg',
+      imageAlt: 'E-Charting examination result viewer displaying a synthetic demonstration report.',
+      imageCaption: 'Examination result viewer with demonstration data.',
       // video: '#',
     },
     {
       title: 'Next Health Diagnostics',
+      featured: false,
       href: 'https://nexthealth.ph',
       // dates: 'Jan 2024 - Feb 2024',
       active: true,
       description:
-        'Hospital website where you can book with different type of appointments and you can login to view your results online.',
+        'Appointment booking and online examination results for a diagnostics provider.',
       technologies: [
         'Next.js',
         'Typescript',
@@ -170,11 +175,12 @@ export const DATA = {
     },
     {
       title: 'HMICare Hospital Website',
+      featured: false,
       href: 'https://www.hmicare.com.ph/',
       // dates: 'Jan 2024 - Feb 2024',
       active: true,
       description:
-        'This is another hospital website where you can book with different type of appointments and you can login to view your results online.',
+        'Patient-facing hospital website with appointment booking and online results access.',
       technologies: [
         'Next.js',
         'Typescript',
@@ -195,11 +201,12 @@ export const DATA = {
     },
     {
       title: 'MLMC Hospital Website',
+      featured: false,
       href: 'https://new.mlmc.com.ph/',
       // dates: 'Jan 2024 - Feb 2024',
       active: false,
       description:
-        'This is my very first project here in Comlogik. A hospital website where you can book an appointment and you can login to see your results.',
+        'My first Comlogik hospital website, with appointment booking and online results access.',
       technologies: [
         'Next.js',
         'Typescript',
@@ -220,18 +227,13 @@ export const DATA = {
     },
     {
       title: 'WEBHIMS',
+      featured: true,
+      applicationUrl: WEBHIMS_CASE_STUDY.applicationUrl,
       href: '/projects/webhims',
       // dates: 'Jan 2024 - Feb 2024',
       active: true,
       description: WEBHIMS_CASE_STUDY.summary,
-      technologies: [
-        'React.js',
-        'Typescript',
-        'TailwindCSS',
-        'Antdesign',
-        '.NET',
-        'MSSQL',
-      ],
+      technologies: WEBHIMS_CASE_STUDY.technologies,
       links: [
         {
           type: 'Read case study',
@@ -245,6 +247,8 @@ export const DATA = {
         },
       ],
       image: '/case-studies/webhims-report-options.jpg',
+      imageAlt: 'WEBHIMS financial report selector with date filters and the table-line option enabled.',
+      imageCaption: 'Report options preview using a simulated API; no financial records are loaded.',
       // video: '#',
     },
     // {
@@ -267,3 +271,6 @@ export const DATA = {
     // },
   ],
 } as const;
+
+export const FEATURED_PROJECTS = DATA.projects.filter(project => project.featured === true);
+export const ADDITIONAL_PROJECTS = DATA.projects.filter(project => project.featured === false);

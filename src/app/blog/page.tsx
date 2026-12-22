@@ -1,7 +1,5 @@
 import BlurFade from '@/components/magicui/blur-fade';
-import { Button } from '@/components/ui/button';
 import { getBlogPosts } from '@/data/blog';
-import { ArrowLeftIcon } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata = {
